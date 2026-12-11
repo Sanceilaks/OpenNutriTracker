@@ -133,4 +133,20 @@ class AddConfigUsecase {
   Future<void> setConfigHealthWorkoutKcalMultiplier(double multiplier) async {
     await _configRepository.setConfigHealthWorkoutKcalMultiplier(multiplier);
   }
+
+  Future<void> setConfigLanSyncEnabled(bool enabled) async {
+    await _configRepository.setConfigLanSyncEnabled(enabled);
+  }
+
+  Future<void> setConfigLanSyncPort(int? port) async {
+    await _configRepository.setConfigLanSyncPort(port);
+  }
+
+  Future<void> setConfigLanSyncHost(String? host) async {
+    await _configRepository.setConfigLanSyncHost(host);
+  }
+
+  Future<void> setConfigLanSyncLookbackDays(int? days) async {
+    await _configRepository.setConfigLanSyncLookbackDays(days);
+  }
 }

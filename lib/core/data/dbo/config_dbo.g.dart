@@ -57,6 +57,13 @@ class ConfigDBOAdapter extends TypeAdapter<ConfigDBO> {
         trackedDaysOffsetMinutes: (fields[40] as num?)?.toInt(),
         localeSyncSeeded: fields[41] as bool?,
         hasLeftTip: fields[42] as bool?,
+        lanSyncEnabled: fields[43] as bool?,
+        lanSyncPort: (fields[44] as num?)?.toInt(),
+        lanSyncHost: fields[45] as String?,
+        lanSyncLastHost: fields[46] as String?,
+        lanSyncLastSuccessAt: fields[47] as DateTime?,
+        lanSyncLookbackDays: (fields[48] as num?)?.toInt(),
+        lanSyncDeviceId: fields[49] as String?,
       )
       ..userCarbGoalPct = (fields[6] as num?)?.toDouble()
       ..userProteinGoalPct = (fields[7] as num?)?.toDouble()
@@ -66,7 +73,7 @@ class ConfigDBOAdapter extends TypeAdapter<ConfigDBO> {
   @override
   void write(BinaryWriter writer, ConfigDBO obj) {
     writer
-      ..writeByte(43)
+      ..writeByte(50)
       ..writeByte(0)
       ..write(obj.hasAcceptedDisclaimer)
       ..writeByte(1)
@@ -152,7 +159,21 @@ class ConfigDBOAdapter extends TypeAdapter<ConfigDBO> {
       ..writeByte(41)
       ..write(obj.localeSyncSeeded)
       ..writeByte(42)
-      ..write(obj.hasLeftTip);
+      ..write(obj.hasLeftTip)
+      ..writeByte(43)
+      ..write(obj.lanSyncEnabled)
+      ..writeByte(44)
+      ..write(obj.lanSyncPort)
+      ..writeByte(45)
+      ..write(obj.lanSyncHost)
+      ..writeByte(46)
+      ..write(obj.lanSyncLastHost)
+      ..writeByte(47)
+      ..write(obj.lanSyncLastSuccessAt)
+      ..writeByte(48)
+      ..write(obj.lanSyncLookbackDays)
+      ..writeByte(49)
+      ..write(obj.lanSyncDeviceId);
   }
 
   @override
@@ -231,6 +252,15 @@ ConfigDBO _$ConfigDBOFromJson(Map<String, dynamic> json) =>
             ?.toInt(),
         localeSyncSeeded: json['localeSyncSeeded'] as bool?,
         hasLeftTip: json['hasLeftTip'] as bool?,
+        lanSyncEnabled: json['lanSyncEnabled'] as bool?,
+        lanSyncPort: (json['lanSyncPort'] as num?)?.toInt(),
+        lanSyncHost: json['lanSyncHost'] as String?,
+        lanSyncLastHost: json['lanSyncLastHost'] as String?,
+        lanSyncLastSuccessAt: json['lanSyncLastSuccessAt'] == null
+            ? null
+            : DateTime.parse(json['lanSyncLastSuccessAt'] as String),
+        lanSyncLookbackDays: (json['lanSyncLookbackDays'] as num?)?.toInt(),
+        lanSyncDeviceId: json['lanSyncDeviceId'] as String?,
       )
       ..userCarbGoalPct = (json['userCarbGoalPct'] as num?)?.toDouble()
       ..userProteinGoalPct = (json['userProteinGoalPct'] as num?)?.toDouble()
@@ -282,6 +312,13 @@ Map<String, dynamic> _$ConfigDBOToJson(ConfigDBO instance) => <String, dynamic>{
   'trackedDaysOffsetMinutes': instance.trackedDaysOffsetMinutes,
   'localeSyncSeeded': instance.localeSyncSeeded,
   'hasLeftTip': instance.hasLeftTip,
+  'lanSyncEnabled': instance.lanSyncEnabled,
+  'lanSyncPort': instance.lanSyncPort,
+  'lanSyncHost': instance.lanSyncHost,
+  'lanSyncLastHost': instance.lanSyncLastHost,
+  'lanSyncLastSuccessAt': instance.lanSyncLastSuccessAt?.toIso8601String(),
+  'lanSyncLookbackDays': instance.lanSyncLookbackDays,
+  'lanSyncDeviceId': instance.lanSyncDeviceId,
 };
 
 const _$AppThemeDBOEnumMap = {

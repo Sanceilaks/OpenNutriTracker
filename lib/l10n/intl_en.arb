@@ -1570,5 +1570,30 @@
   "removeIngredientLabel": "Remove ingredient",
   "@removeIngredientLabel": {
     "description": "Tooltip and screen reader label of the delete button on a recipe ingredient row."
-  }
+  },
+  "settingsLanSyncLabel": "LAN sync",
+  "settingsLanSyncSubtitle": "Push diary data to a PC on your Wi‑Fi",
+  "lanSyncTitle": "LAN sync",
+  "lanSyncIntroLabel": "When this is on, OpenNutriTracker looks for a small server on your Wi‑Fi and posts a snapshot of your recent diary there. Use it to feed Grafana or any homelab tool. Data stays on your local network — nothing is sent to the cloud.",
+  "lanSyncEnableLabel": "Push diary to a LAN sink",
+  "lanSyncEnableSubtitle": "Discover a sink on this Wi‑Fi and upload snapshots while the app is open",
+  "lanSyncHostLabel": "Sink host (optional)",
+  "lanSyncHostHint": "192.168.1.10",
+  "lanSyncHostHelper": "Leave empty to scan your Wi‑Fi for a sink that answers /nutritracker/health",
+  "lanSyncPortLabel": "Port",
+  "lanSyncLookbackLabel": "Days of history",
+  "lanSyncLookbackHelper": "Each push includes this many calendar days of intakes, activities, weight and water",
+  "lanSyncNowLabel": "Sync now",
+  "lanSyncNeverSyncedLabel": "Not synced yet",
+  "lanSyncLastSyncLabel": "Last sync: {time} → {host}",
+  "@lanSyncLastSyncLabel": {
+    "placeholders": {
+      "time": {"type": "String"},
+      "host": {"type": "String"}
+    }
+  },
+  "lanSyncSuccessLabel": "Synced to your LAN sink",
+  "lanSyncNoSinkLabel": "No sink found on this Wi‑Fi. Start your server or type its address.",
+  "lanSyncPushFailedLabel": "Found a sink, but the upload failed. Check the server logs.",
+  "lanSyncDisabledLabel": "LAN sync is turned off"
 }

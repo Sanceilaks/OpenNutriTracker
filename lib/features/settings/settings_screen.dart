@@ -577,6 +577,15 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     showChevron: true,
                     onTap: () => _openHealthSyncScreen(context),
                   ),
+                  SettingsTile(
+                    identifier: 'settings-lan-sync',
+                    palette: palette,
+                    icon: Icons.wifi_tethering_rounded,
+                    title: S.of(context).settingsLanSyncLabel,
+                    subtitle: S.of(context).settingsLanSyncSubtitle,
+                    showChevron: true,
+                    onTap: () => _openLanSyncScreen(context),
+                  ),
                   // Hidden with the rest of the AI features (#1518); the Show AI
                   // features switch under Display brings it back.
                   if (!_aiHidden)
@@ -1153,6 +1162,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
     // this same screen from outside the app (#927), and one registration is
     // easier to keep honest than two ways in.
     Navigator.of(context).pushNamed(NavigationOptions.healthSyncRoute);
+  }
+
+  void _openLanSyncScreen(BuildContext context) {
+    Navigator.of(context).pushNamed(NavigationOptions.lanSyncRoute);
   }
 
   Future<void> _confirmClearOffCache(BuildContext context) async {

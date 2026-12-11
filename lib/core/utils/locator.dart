@@ -141,6 +141,10 @@ import 'package:opennutritracker/features/settings/domain/usecase/import_meals_j
 import 'package:opennutritracker/features/settings/domain/usecase/import_recipes_csv_usecase.dart';
 import 'package:opennutritracker/features/settings/presentation/bloc/custom_meals_bloc.dart';
 import 'package:opennutritracker/features/settings/presentation/bloc/export_import_bloc.dart';
+import 'package:opennutritracker/features/lan_sync/data/lan_sync_client.dart';
+import 'package:opennutritracker/features/lan_sync/data/lan_sync_discovery.dart';
+import 'package:opennutritracker/features/lan_sync/domain/lan_sync_coordinator.dart';
+import 'package:opennutritracker/features/lan_sync/domain/usecase/push_lan_sync_usecase.dart';
 import 'package:opennutritracker/features/settings/presentation/bloc/settings_bloc.dart';
 import 'package:opennutritracker/features/settings/data/tip_store.dart';
 import 'package:opennutritracker/features/settings/presentation/bloc/tip_jar_cubit.dart';
@@ -577,6 +581,27 @@ Future<void> initLocator() async {
       locator(),
       locator(),
     ),
+  );
+  locator.registerLazySingleton<LanSyncDiscovery>(
+    () => LanSyncDiscovery(locator()),
+  );
+  locator.registerLazySingleton<LanSyncClient>(() => LanSyncClient(locator()));
+  locator.registerLazySingleton<PushLanSyncUsecase>(
+    () => PushLanSyncUsecase(
+      locator(),
+      locator(),
+      locator(),
+      locator(),
+      locator(),
+      locator(),
+      locator(),
+      locator(),
+      locator(),
+      locator(),
+    ),
+  );
+  locator.registerLazySingleton<LanSyncCoordinator>(
+    () => LanSyncCoordinator(locator()),
   );
   locator.registerLazySingleton(
     () => ImportDataUsecase(

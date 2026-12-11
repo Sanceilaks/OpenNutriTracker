@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:opennutritracker/core/domain/usecase/get_config_usecase.dart';
 import 'package:opennutritracker/core/presentation/widgets/add_item_bottom_sheet.dart';
@@ -7,6 +9,7 @@ import 'package:opennutritracker/core/utils/health_rationale_service.dart';
 import 'package:opennutritracker/core/utils/locator.dart';
 import 'package:opennutritracker/core/utils/meal_type_suggester.dart';
 import 'package:opennutritracker/core/utils/navigation_options.dart';
+import 'package:opennutritracker/features/lan_sync/domain/lan_sync_coordinator.dart';
 import 'package:opennutritracker/features/diary/diary_page.dart';
 import 'package:opennutritracker/core/presentation/widgets/home_appbar.dart';
 import 'package:opennutritracker/features/home/home_page.dart';
@@ -55,6 +58,8 @@ class _MainScreenState extends State<MainScreen> with WidgetsBindingObserver {
     // that an intent arrived.
     if (state == AppLifecycleState.resumed) {
       _maybeOpenHealthRationale();
+      // Quiet LAN push when the user opted in — no UI, failures stay in logs.
+      unawaited(locator<LanSyncCoordinator>().syncIfDue());
     }
   }
 
@@ -76,6 +81,10 @@ class _MainScreenState extends State<MainScreen> with WidgetsBindingObserver {
     final config = await locator<GetConfigUsecase>().getConfig();
     if (!mounted) return;
     setState(() => _isDemoData = config.isDemoData);
+    if (config.lanSyncEnabled) {
+      locator<LanSyncCoordinator>().startPeriodic();
+      unawaited(locator<LanSyncCoordinator>().syncIfDue());
+    }
     await _maybeOpenHealthRationale();
   }
 

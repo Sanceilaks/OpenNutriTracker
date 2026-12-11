@@ -226,6 +226,34 @@ class ConfigRepository {
     await _configDataSource.setConfigHealthLastImportAt(importedAt);
   }
 
+  Future<void> setConfigLanSyncEnabled(bool enabled) async {
+    await _configDataSource.setConfigLanSyncEnabled(enabled);
+  }
+
+  Future<void> setConfigLanSyncPort(int? port) async {
+    await _configDataSource.setConfigLanSyncPort(port);
+  }
+
+  Future<void> setConfigLanSyncHost(String? host) async {
+    await _configDataSource.setConfigLanSyncHost(host);
+  }
+
+  Future<void> setConfigLanSyncLastHost(String? host) async {
+    await _configDataSource.setConfigLanSyncLastHost(host);
+  }
+
+  Future<void> setConfigLanSyncLastSuccessAt(DateTime? at) async {
+    await _configDataSource.setConfigLanSyncLastSuccessAt(at);
+  }
+
+  Future<void> setConfigLanSyncLookbackDays(int? days) async {
+    await _configDataSource.setConfigLanSyncLookbackDays(days);
+  }
+
+  Future<void> setConfigLanSyncDeviceId(String id) async {
+    await _configDataSource.setConfigLanSyncDeviceId(id);
+  }
+
   Future<void> addConfigHealthDeletedWorkout(
     String externalId,
     DateTime startedAt,
