@@ -169,9 +169,15 @@ class _LanSyncScreenState extends State<LanSyncScreen> {
                     onChanged: _busy ? null : _onEnabledChanged,
                   ),
                 ),
+                // Helper copy sits under each field as plain body text, not
+                // InputDecoration.helperText — long helpers collide with the
+                // next field's floating label in a tight ListView.
                 Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: Dimens.spacing16,
+                  padding: const EdgeInsets.fromLTRB(
+                    Dimens.spacing16,
+                    Dimens.spacing8,
+                    Dimens.spacing16,
+                    0,
                   ),
                   child: Semantics(
                     identifier: 'lan-sync-host',
@@ -181,13 +187,21 @@ class _LanSyncScreenState extends State<LanSyncScreen> {
                       decoration: InputDecoration(
                         labelText: s.lanSyncHostLabel,
                         hintText: s.lanSyncHostHint,
-                        helperText: s.lanSyncHostHelper,
                       ),
                       keyboardType: TextInputType.url,
                       textInputAction: TextInputAction.next,
                       onEditingComplete: _persistFields,
                     ),
                   ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(
+                    Dimens.spacing16,
+                    Dimens.spacing4,
+                    Dimens.spacing16,
+                    Dimens.spacing8,
+                  ),
+                  child: Text(s.lanSyncHostHelper, style: textTheme.bodySmall),
                 ),
                 Padding(
                   padding: const EdgeInsets.symmetric(
@@ -209,6 +223,7 @@ class _LanSyncScreenState extends State<LanSyncScreen> {
                     ),
                   ),
                 ),
+                const SizedBox(height: Dimens.spacing12),
                 Padding(
                   padding: const EdgeInsets.symmetric(
                     horizontal: Dimens.spacing16,
@@ -221,13 +236,24 @@ class _LanSyncScreenState extends State<LanSyncScreen> {
                       decoration: InputDecoration(
                         labelText: s.lanSyncLookbackLabel,
                         hintText: '${LanSyncConst.defaultLookbackDays}',
-                        helperText: s.lanSyncLookbackHelper,
                       ),
                       keyboardType: TextInputType.number,
                       inputFormatters: [FilteringTextInputFormatter.digitsOnly],
                       textInputAction: TextInputAction.done,
                       onEditingComplete: _persistFields,
                     ),
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(
+                    Dimens.spacing16,
+                    Dimens.spacing4,
+                    Dimens.spacing16,
+                    Dimens.spacing8,
+                  ),
+                  child: Text(
+                    s.lanSyncLookbackHelper,
+                    style: textTheme.bodySmall,
                   ),
                 ),
                 Semantics(
