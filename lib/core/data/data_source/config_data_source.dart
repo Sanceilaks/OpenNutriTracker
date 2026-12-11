@@ -436,6 +436,34 @@ class ConfigDataSource {
     await _update((c) => c.healthLastImportAt = importedAt);
   }
 
+  Future<void> setConfigLanSyncEnabled(bool enabled) async {
+    await _update((c) => c.lanSyncEnabled = enabled);
+  }
+
+  Future<void> setConfigLanSyncPort(int? port) async {
+    await _update((c) => c.lanSyncPort = port);
+  }
+
+  Future<void> setConfigLanSyncHost(String? host) async {
+    await _update((c) => c.lanSyncHost = host);
+  }
+
+  Future<void> setConfigLanSyncLastHost(String? host) async {
+    await _update((c) => c.lanSyncLastHost = host);
+  }
+
+  Future<void> setConfigLanSyncLastSuccessAt(DateTime? at) async {
+    await _update((c) => c.lanSyncLastSuccessAt = at);
+  }
+
+  Future<void> setConfigLanSyncLookbackDays(int? days) async {
+    await _update((c) => c.lanSyncLookbackDays = days);
+  }
+
+  Future<void> setConfigLanSyncDeviceId(String id) async {
+    await _update((c) => c.lanSyncDeviceId = id);
+  }
+
   /// Records that the imported workout behind [externalId], which started at
   /// [startedAt], was deleted — so the importer stops re-creating it.
   ///

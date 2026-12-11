@@ -4,6 +4,7 @@ import 'package:opennutritracker/core/domain/entity/app_theme_entity.dart';
 import 'package:opennutritracker/core/domain/entity/body_weight_unit_entity.dart';
 import 'package:opennutritracker/core/domain/entity/calories_profile_entity.dart';
 import 'package:opennutritracker/core/domain/entity/user_gender_entity.dart';
+import 'package:opennutritracker/features/lan_sync/domain/lan_sync_const.dart';
 
 class ConfigEntity extends Equatable {
   // #150: keys for the per-meal kcal share map. Kept as plain strings rather
@@ -172,6 +173,29 @@ class ConfigEntity extends Equatable {
   /// Settings → Meal Detail.
   final bool defaultToRawFoodUnits;
 
+  /// Whether the app may push diary snapshots to a user-run LAN sink.
+  /// Off until the user opts in from Settings → LAN sync.
+  final bool lanSyncEnabled;
+
+  /// TCP port to probe / POST to. See [effectiveLanSyncPort].
+  final int? lanSyncPort;
+
+  /// Optional fixed sink host. Empty/null means subnet auto-discovery.
+  final String? lanSyncHost;
+
+  /// Last `host:port` that accepted a push.
+  final String? lanSyncLastHost;
+
+  /// When the last successful push finished, or null if never.
+  final DateTime? lanSyncLastSuccessAt;
+
+  /// Calendar days of history per snapshot. See
+  /// [effectiveLanSyncLookbackDays].
+  final int? lanSyncLookbackDays;
+
+  /// Opaque stable id for this install, generated on first enable.
+  final String? lanSyncDeviceId;
+
   /// Which revision of the privacy policy the user has been shown a *notice*
   /// about. Zero for every install that predates the field, which is exactly
   /// who the notice is for.
@@ -270,7 +294,35 @@ class ConfigEntity extends Equatable {
     this.legacyHealthDeletedExternalIds = const <String>{},
     this.policyNoticeRevisionSeen = 0,
     this.defaultToRawFoodUnits = false,
+    this.lanSyncEnabled = false,
+    this.lanSyncPort,
+    this.lanSyncHost,
+    this.lanSyncLastHost,
+    this.lanSyncLastSuccessAt,
+    this.lanSyncLookbackDays,
+    this.lanSyncDeviceId,
   });
+
+  /// Port used for discovery and POST. Falls back to
+  /// [LanSyncConst.defaultPort] when nothing is stored or the stored value
+  /// is outside 1–65535.
+  int get effectiveLanSyncPort {
+    final port = lanSyncPort;
+    if (port == null || port < 1 || port > 65535) {
+      return LanSyncConst.defaultPort;
+    }
+    return port;
+  }
+
+  /// Lookback window for each snapshot. Falls back to
+  /// [LanSyncConst.defaultLookbackDays] when unset or out of 1–3650.
+  int get effectiveLanSyncLookbackDays {
+    final days = lanSyncLookbackDays;
+    if (days == null || days < 1 || days > 3650) {
+      return LanSyncConst.defaultLookbackDays;
+    }
+    return days;
+  }
 
   /// The multiplier the importer actually applies. Falls back to crediting
   /// every device-reported calorie, which is what a user who has never seen
@@ -392,6 +444,13 @@ class ConfigEntity extends Equatable {
         ? Set<String>.from(dbo.healthDeletedExternalIds!)
         : const <String>{},
     defaultToRawFoodUnits: dbo.defaultToRawFoodUnits ?? false,
+    lanSyncEnabled: dbo.lanSyncEnabled ?? false,
+    lanSyncPort: dbo.lanSyncPort,
+    lanSyncHost: dbo.lanSyncHost,
+    lanSyncLastHost: dbo.lanSyncLastHost,
+    lanSyncLastSuccessAt: dbo.lanSyncLastSuccessAt,
+    lanSyncLookbackDays: dbo.lanSyncLookbackDays,
+    lanSyncDeviceId: dbo.lanSyncDeviceId,
   );
 
   /// Returns the recommended kcal target for [mealKey] given a daily goal.
@@ -497,5 +556,12 @@ class ConfigEntity extends Equatable {
     legacyHealthDeletedExternalIds,
     policyNoticeRevisionSeen,
     defaultToRawFoodUnits,
+    lanSyncEnabled,
+    lanSyncPort,
+    lanSyncHost,
+    lanSyncLastHost,
+    lanSyncLastSuccessAt,
+    lanSyncLookbackDays,
+    lanSyncDeviceId,
   ];
 }

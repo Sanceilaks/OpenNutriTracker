@@ -220,6 +220,31 @@ class ConfigDBO extends HiveObject {
   // (`DeleteAllUserDataUsecase`). Null means no tip.
   @HiveField(42)
   bool? hasLeftTip;
+  // Optional push of the active profile's recent diary to a user-run HTTP
+  // sink on the LAN (Grafana / homelab). Device-wide: the sink address is a
+  // property of the handset's network, not of one profile. Null means off.
+  @HiveField(43)
+  bool? lanSyncEnabled;
+  // TCP port the sink listens on. Null means LanSyncConst.defaultPort.
+  @HiveField(44)
+  int? lanSyncPort;
+  // Optional fixed host (IP or hostname, optionally with :port). Null/empty
+  // means auto-discover on the local /24.
+  @HiveField(45)
+  String? lanSyncHost;
+  // Last host:port that accepted a push. Speeds up the next attempt.
+  @HiveField(46)
+  String? lanSyncLastHost;
+  @HiveField(47)
+  DateTime? lanSyncLastSuccessAt;
+  // How many calendar days of diary rows each snapshot carries. Null means
+  // LanSyncConst.defaultLookbackDays.
+  @HiveField(48)
+  int? lanSyncLookbackDays;
+  // Stable opaque id so a sink can tell phones apart. Generated on first
+  // successful enable. Device-wide.
+  @HiveField(49)
+  String? lanSyncDeviceId;
 
   ConfigDBO(
     this.hasAcceptedDisclaimer,
@@ -262,6 +287,13 @@ class ConfigDBO extends HiveObject {
     this.trackedDaysOffsetMinutes,
     this.localeSyncSeeded,
     this.hasLeftTip,
+    this.lanSyncEnabled,
+    this.lanSyncPort,
+    this.lanSyncHost,
+    this.lanSyncLastHost,
+    this.lanSyncLastSuccessAt,
+    this.lanSyncLookbackDays,
+    this.lanSyncDeviceId,
   });
 
   factory ConfigDBO.empty() =>

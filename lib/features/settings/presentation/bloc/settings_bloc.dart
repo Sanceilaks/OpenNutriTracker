@@ -126,6 +126,22 @@ class SettingsBloc extends Bloc<SettingsEvent, SettingsState> {
     return _addConfigUsecase.setConfigHealthImportEnabled(enabled);
   }
 
+  Future<void> setLanSyncEnabled(bool enabled) {
+    return _addConfigUsecase.setConfigLanSyncEnabled(enabled);
+  }
+
+  Future<void> setLanSyncPort(int? port) {
+    return _addConfigUsecase.setConfigLanSyncPort(port);
+  }
+
+  Future<void> setLanSyncHost(String? host) {
+    return _addConfigUsecase.setConfigLanSyncHost(host);
+  }
+
+  Future<void> setLanSyncLookbackDays(int? days) {
+    return _addConfigUsecase.setConfigLanSyncLookbackDays(days);
+  }
+
   /// Persists the share of an imported workout's reported energy that counts
   /// toward the daily goal, as a fraction. Applies to future imports only —
   /// activities already filed keep the calories they were written with.
